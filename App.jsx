@@ -1,13 +1,22 @@
 import React from 'react';
-import { View, Text, Button } from 'react-native';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import Home from './src/navigations-screens/Home';
+import About from './src/navigations-screens/About';
+import Login from './src/navigations-screens/Login';
 
+
+const stack = createNativeStackNavigator();
 const App = () => {
   return (
-    <View style={{ flex: 1, backgroundColor: 'white' }}>
-      <Text style={{ fontSize: 26 }}>Welcome Back at SmarT Tutor</Text>
-      <Text style={{ fontSize: 30 }}>Developer Ali Raza</Text>
-      <Button title="Tap Here"/>
-    </View>
+   <NavigationContainer>
+    <stack.Navigator>
+    <stack.Screen name='Login' component={Login}/>
+      <stack.Screen name='Home' component={Home} options={{headerShown:false}}/>
+      <stack.Screen name='About' component={About}/>
+      
+    </stack.Navigator>
+   </NavigationContainer>
   );
 };
 
